@@ -1,0 +1,64 @@
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #0f172a;
+  --bg-2: #111827;
+  --card: #1e293b;
+  --line: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --brand: #f59e0b;
+  --brand-2: #fbbf24;
+  --green: #25d366;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bot: env(safe-area-inset-bottom);
+}
+html, body, #root { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+.app { min-height: 100%; display: flex; flex-direction: column; padding-top: var(--safe-top); padding-bottom: calc(70px + var(--safe-bot)); }
+.header { display:flex; align-items:center; justify-content:space-between; padding: 14px 16px; background: var(--bg-2); border-bottom: 1px solid var(--line); position: sticky; top: var(--safe-top); z-index: 10; }
+.logo { font-weight: 800; letter-spacing: .5px; color: var(--brand); font-size: 20px; }
+.logo span { color: var(--text); }
+.icon-btn { background: transparent; border: none; color: var(--text); padding: 8px; border-radius: 8px; }
+.icon-btn:active { background: var(--card); }
+
+.content { flex: 1; padding: 16px; }
+.h1 { font-size: 24px; font-weight: 800; margin: 0 0 4px; }
+.h2 { font-size: 18px; font-weight: 700; margin: 20px 0 10px; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.hero { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+.hero h1 { margin: 0 0 6px; font-size: 22px; }
+.hero p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.card .ico { width: 40px; height: 40px; border-radius: 10px; background: rgba(245,158,11,.15); color: var(--brand); display:flex; align-items:center; justify-content:center; }
+.card h3 { margin: 0; font-size: 15px; }
+.card p { margin: 0; color: var(--muted); font-size: 12px; }
+
+.list { display:flex; flex-direction:column; gap: 10px; }
+.row { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 14px; display:flex; justify-content:space-between; align-items:center; }
+.row strong { font-size: 15px; }
+.row small { color: var(--muted); font-size: 12px; display:block; margin-top:2px; }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding: 14px 18px; border-radius: 12px; border: none; font-weight: 700; font-size: 15px; width: 100%; cursor: pointer; }
+.btn-primary { background: var(--brand); color: #0f172a; }
+.btn-primary:active { background: var(--brand-2); }
+.btn-wa { background: var(--green); color: #fff; }
+.btn-ghost { background: transparent; color: var(--text); border:1px solid var(--line); }
+
+.field { display:flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 13px; color: var(--muted); }
+.field input, .field select, .field textarea { background: var(--card); border: 1px solid var(--line); color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 15px; font-family: inherit; }
+.field textarea { min-height: 90px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); }
+
+.tabbar { position: fixed; left:0; right:0; bottom:0; background: var(--bg-2); border-top: 1px solid var(--line); display:flex; padding-bottom: var(--safe-bot); z-index: 20; }
+.tabbar a { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding: 10px 4px; color: var(--muted); font-size: 11px; }
+.tabbar a.active { color: var(--brand); }
+
+.chip { display:inline-block; background: rgba(245,158,11,.15); color: var(--brand); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.callout { background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.35); color: #86efac; padding: 12px; border-radius: 10px; font-size: 13px; margin-top: 12px; }
+.err { color: #fca5a5; font-size: 13px; margin-top: 8px; }
